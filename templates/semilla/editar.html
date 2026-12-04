@@ -1,0 +1,15 @@
+{% extends "paginas/base.html" %}
+
+{% block titulo %}Editar semilla{% endblock %}
+
+{% block contenido %}
+<div class="mb-4">
+    <a class="text-decoration-none" href="{% url 'semillas' %}">← Volver al catálogo</a>
+    <h2 class="mt-2 mb-1">Editar semilla</h2>
+    <p class="text-muted mb-0">Modifica los datos o cambia la fotografía.</p>
+</div>
+
+<div class="panel">
+    {% include 'semilla/form.html' %}
+</div>
+{% endblock %}

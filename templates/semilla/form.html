@@ -1,0 +1,7 @@
+                <div class="col-sm-5">
+                    <div class="campo mb-3 {% if formulario.precio.errors %}con-error{% endif %}">
+                        <label for="id_precio" class="form-label">{{ formulario.precio.label }}</label>
+                        {{ formulario.precio }}
+                        <div class="text-danger small">{{ formulario.precio.errors }}</div>
+                    </div>
+                </div>

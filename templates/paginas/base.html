@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <title>{% block titulo %}{% endblock %} | Chacareras</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        :root { --verde: #2F5233; --verde-oscuro: #1F3822; --ocre: #C98A1B; --fondo: #F3F5EE; }
+        body { background: var(--fondo); color: #22301F; }
+        h1, h2, h3, h4, h5, .marca { font-family: Georgia, "Times New Roman", serif; }
+
+        .barra { background: var(--verde-oscuro); }
+        .barra .marca { color: #fff; font-size: 1.5rem; text-decoration: none; letter-spacing: .5px; }
+        .barra .marca span { color: var(--ocre); }
+        .barra .enlace { color: #d8e2d2; text-decoration: none; padding: 6px 16px; border-radius: 50rem; }
+        .barra .enlace:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+
+        .btn-chacareras { background: var(--verde); color: #fff; border: 0; border-radius: 50rem; padding: .5rem 1.3rem; }
+        .btn-chacareras:hover { background: var(--verde-oscuro); color: #fff; }
+
+        .portada { background-size: cover; background-position: center; padding: 110px 0; }
+        .etiqueta { color: var(--ocre); text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; font-weight: 600; }
+
+        .panel { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 2px 10px rgba(0, 0, 0, .06); border-top: 5px solid var(--ocre); }
+        .valor { background: #fff; border-radius: 14px; padding: 24px; height: 100%; box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
+        .valor .numero { font: 700 2rem Georgia, serif; color: var(--ocre); }
+
+        .tarjeta-semilla { border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+        .foto-card { height: 200px; width: 100%; object-fit: cover; }
+        .sin-foto { height: 200px; display: flex; align-items: center; justify-content: center; background: #DDE3D5; color: #5d6b58; }
+
+        .foto-form { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+        .panel-foto { background: #F3F5EE; border-radius: 12px; padding: 18px; }
+        .panel-foto .sin-foto { border-radius: 10px; margin-bottom: 12px; }
+
+        .campo input:not([type=file]), .campo textarea {
+            display: block; width: 100%; padding: .45rem .8rem;
+            border: 1px solid #ced4da; border-radius: 10px; background: #fff;
+        }
+        .campo textarea { height: 110px; }
+        .campo.con-error input, .campo.con-error textarea { border-color: #dc3545; }
+        .errorlist { list-style: none; margin: 4px 0 0; padding: 0; }
+
+        .pie { background: var(--verde-oscuro); color: #c9d6c3; }
+        .pie a { color: #c9d6c3; text-decoration: none; }
+        .pie a:hover { color: #fff; }
+    </style>
+</head>
+<body>
+    <header class="barra">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center py-3 gap-2">
+            <a class="marca" href="{% url 'inicio' %}">Chacar<span>eras</span></a>
+            <nav class="d-flex gap-1">
+                <a class="enlace" href="{% url 'inicio' %}">Inicio</a>
+                <a class="enlace" href="{% url 'semillas' %}">Semillas</a>
+                <a class="enlace" href="{% url 'nosotros' %}">Nosotros</a>
+                {% if user.username %}
+                <a class="enlace" href="{% url 'tienda' %}">Tienda</a>
+                <a class="enlace" href="{% url 'carrito' %}">Carrito</a>
+                <a class="enlace" href="{% url 'pedidos' %}">Mis pedidos</a>
+                <span class="enlace">{{ user.username }}</span>
+                <form action="{% url 'logout' %}" method="POST" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-light rounded-pill" type="submit">Cerrar sesión</button>
+                </form>
+                {% else %}
+                <a class="enlace" href="{% url 'login' %}">Ingresar</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    {% block portada %}{% endblock %}
+
+    <main class="container py-5">
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="pie mt-4">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <h5 class="text-white">Chacareras</h5>
+                    <p class="small mb-0">Banco de semillas patrimoniales del Valle del Maipo.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-white">Navegación</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a href="{% url 'inicio' %}">Inicio</a></li>
+                        <li><a href="{% url 'semillas' %}">Catálogo de semillas</a></li>
+                        <li><a href="{% url 'nosotros' %}">Nosotros</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-white">Contacto</h6>
+                    <p class="small mb-0">contacto@chacareras.cl</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

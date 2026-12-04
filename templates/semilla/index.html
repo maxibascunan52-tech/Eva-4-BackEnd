@@ -1,0 +1,62 @@
+{% extends "paginas/base.html" %}
+
+{% block titulo %}Catálogo de semillas{% endblock %}
+
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <p class="etiqueta mb-1">Inventario</p>
+        <h2 class="mb-0">Catálogo de semillas</h2>
+    </div>
+    {% if gestor %}
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-success rounded-pill" href="{% url 'crear_cliente' %}">+ Registrar cliente</a>
+        <a class="btn btn-chacareras" href="{% url 'crear' %}">+ Nueva semilla</a>
+    </div>
+    {% endif %}
+</div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for semilla in semillas %}
+    <div class="col">
+        <div class="card tarjeta-semilla h-100">
+            {% if semilla.imagen %}
+            <img src="{{ semilla.imagen.url }}" class="foto-card" alt="{{ semilla.nombre }}">
+            {% else %}
+            <div class="sin-foto">Sin fotografía</div>
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ semilla.nombre }}</h5>
+                <p class="card-text text-muted">{{ semilla.descripcion }}</p>
+                <span class="badge text-bg-light border">Cosecha: {{ semilla.fecha_cosecha }}</span>
+                <span class="badge" style="background:#C98A1B;">Stock: {{ semilla.stock_kg }} kg</span>
+                <span class="badge text-bg-success">Precio: ${{ semilla.precio }} por gramo</span>
+            </div>
+
+            {% if gestor %}
+            <div class="card-footer bg-white border-0 pb-3 d-flex gap-2">
+                <a class="btn btn-outline-success btn-sm rounded-pill" href="{% url 'editar' semilla.id %}">Editar</a>
+                <a class="btn btn-outline-danger btn-sm rounded-pill" href="{% url 'eliminar' semilla.id %}"
+                   onclick="return confirm('¿Eliminar esta semilla? Esta acción no se puede deshacer.');">Eliminar</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="panel text-center py-5">
+            <h5>Aún no hay semillas registradas</h5>
+            {% if gestor %}
+            <p class="text-muted">Registra la primera para comenzar el catálogo.</p>
+            <a class="btn btn-chacareras" href="{% url 'crear' %}">+ Nueva semilla</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

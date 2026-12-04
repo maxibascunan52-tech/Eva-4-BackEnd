@@ -1,0 +1,59 @@
+{% extends "paginas/base.html" %}
+
+{% block titulo %}Carrito{% endblock %}
+
+{% block contenido %}
+<div class="mb-4">
+    <a class="text-decoration-none" href="{% url 'tienda' %}">← Seguir comprando</a>
+    <h2 class="mt-2 mb-1">Mi carrito</h2>
+</div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="panel">
+    {% if lineas %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Semilla</th>
+                    <th>Precio por gramo</th>
+                    <th>Cantidad (g)</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for linea in lineas %}
+                <tr>
+                    <td>{{ linea.semilla.nombre }}</td>
+                    <td>${{ linea.semilla.precio }}</td>
+                    <td>{{ linea.cantidad }} g</td>
+                    <td>${{ linea.subtotal }}</td>
+                    <td><a class="btn btn-outline-danger btn-sm rounded-pill" href="{% url 'quitar' linea.semilla.id %}">Quitar</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3" class="text-end">Total</th>
+                    <th>${{ total }}</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <form action="{% url 'confirmar' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-chacareras">Confirmar compra</button>
+    </form>
+    {% else %}
+    <div class="text-center py-4">
+        <h5>Tu carrito está vacío</h5>
+        <a class="btn btn-chacareras" href="{% url 'tienda' %}">Ir a la tienda</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

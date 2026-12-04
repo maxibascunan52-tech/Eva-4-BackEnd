@@ -1,0 +1,53 @@
+{% extends "paginas/base.html" %}
+
+{% block titulo %}Tienda{% endblock %}
+
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <p class="etiqueta mb-1">Comprar</p>
+        <h2 class="mb-0">Semillas disponibles</h2>
+    </div>
+    <a class="btn btn-chacareras" href="{% url 'carrito' %}">Ver carrito</a>
+</div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for semilla in semillas %}
+    <div class="col">
+        <div class="card tarjeta-semilla h-100">
+            {% if semilla.imagen %}
+            <img src="{{ semilla.imagen.url }}" class="foto-card" alt="{{ semilla.nombre }}">
+            {% else %}
+            <div class="sin-foto">Sin fotografía</div>
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ semilla.nombre }}</h5>
+                <p class="card-text text-muted">{{ semilla.descripcion }}</p>
+                <span class="badge text-bg-light border">Stock: {{ semilla.stock_kg }} kg</span>
+                <span class="badge" style="background:#C98A1B;">Precio: ${{ semilla.precio }} por gramo</span>
+            </div>
+
+            <div class="card-footer bg-white border-0 pb-3">
+                <form action="{% url 'agregar' semilla.id %}" method="POST" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <input type="number" name="cantidad" value="100" min="1" class="form-control form-control-sm" style="width:110px;" title="Cantidad en gramos">
+                    <span class="align-self-center small text-muted">g</span>
+                    <button type="submit" class="btn btn-chacareras btn-sm">Agregar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="panel text-center py-5">
+            <h5>No hay semillas con stock disponible</h5>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

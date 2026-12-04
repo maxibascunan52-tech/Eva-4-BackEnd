@@ -1,0 +1,15 @@
+{% extends "paginas/base.html" %}
+
+{% block titulo %}Registrar semilla{% endblock %}
+
+{% block contenido %}
+<div class="mb-4">
+    <a class="text-decoration-none" href="{% url 'semillas' %}">← Volver al catálogo</a>
+    <h2 class="mt-2 mb-1">Registrar una semilla</h2>
+    <p class="text-muted mb-0">Completa los datos del lote que ingresó a la bodega.</p>
+</div>
+
+<div class="panel">
+    {% include 'semilla/form.html' %}
+</div>
+{% endblock %}

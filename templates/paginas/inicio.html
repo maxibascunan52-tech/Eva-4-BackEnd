@@ -1,0 +1,85 @@
+
+{% extends "paginas/base.html" %}
+
+{% block titulo %}Inicio{% endblock %}
+
+{% block portada %}
+<section class="portada"
+    style="background-image: linear-gradient(rgba(31,56,34,.80), rgba(31,56,34,.50)), url('/imagenes/imagenes/principal.jpg');">
+
+    <div class="container">
+        <div class="col-lg-7">
+
+            <p class="etiqueta">
+                Valle del Maipo · Semillas patrimoniales
+            </p>
+
+            <h1 class="display-4 text-white">
+                Guardamos las semillas que alimentaron a Chile
+            </h1>
+
+            <p class="lead text-white-50 mb-4">
+                Registra, consulta y comparte las variedades tradicionales
+                que cuidan los agricultores del Valle del Maipo.
+            </p>
+
+            <a class="btn btn-light btn-lg rounded-pill"
+               href="{% url 'semillas' %}">
+                Explorar el catálogo
+            </a>
+
+            <a class="btn btn-outline-light btn-lg rounded-pill ms-2"
+               href="{% url 'nosotros' %}">
+                Quiénes somos
+            </a>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="text-center mb-5">
+    <p class="etiqueta mb-1">Nuestro trabajo</p>
+    <h2>Tres pasos para cuidar la semilla</h2>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="valor">
+            <div class="numero">01</div>
+            <h5>Rescatamos</h5>
+            <p class="text-muted mb-0">
+                Recibimos lotes de semillas de agricultores familiares
+                que cuidan variedades locales.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="valor">
+            <div class="numero">02</div>
+            <h5>Conservamos</h5>
+            <p class="text-muted mb-0">
+                Cada lote queda registrado con su foto,
+                su fecha de cosecha y su cantidad.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="valor">
+            <div class="numero">03</div>
+            <h5>Compartimos</h5>
+            <p class="text-muted mb-0">
+                Entregamos semillas a familias que quieren
+                volver a sembrarlas.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

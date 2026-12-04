@@ -1,0 +1,49 @@
+{% extends "paginas/base.html" %}
+
+{% block titulo %}Mis pedidos{% endblock %}
+
+{% block contenido %}
+<div class="mb-4">
+    <p class="etiqueta mb-1">Historial</p>
+    <h2 class="mb-0">Mis pedidos</h2>
+</div>
+
+{% for item in pedidos %}
+<div class="panel mb-4">
+    <div class="d-flex flex-wrap justify-content-between mb-3">
+        <h5 class="mb-0">Pedido N° {{ item.pedido.id }}</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Semilla</th>
+                    <th>Cantidad (g)</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detalle in item.detalles %}
+                <tr>
+                    <td>{{ detalle.semilla.nombre }}</td>
+                    <td>{{ detalle.cantidad }} g</td>
+                    <td>${{ detalle.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="2" class="text-end">Total</th>
+                    <th>${{ item.pedido.total }}</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+{% empty %}
+<div class="panel text-center py-5">
+    <h5>Aún no has realizado compras</h5>
+    <a class="btn btn-chacareras" href="{% url 'tienda' %}">Ir a la tienda</a>
+</div>
+{% endfor %}
+{% endblock %}
