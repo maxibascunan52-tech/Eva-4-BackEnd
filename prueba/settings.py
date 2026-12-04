@@ -79,7 +79,7 @@ pymysql.install_as_MySQLdb()
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'eva3_semillas',
+        'NAME': 'eva4_semillas',
         'USER': 'root',
         'PASSWORD': '123456'
     }
